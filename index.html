@@ -82,10 +82,11 @@ ol.gs .mean{margin-top:.35rem}
 .bar{flex-wrap:wrap;row-gap:.1rem}
 .pick{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:1.5rem}
 @media (min-width:40rem){.pick{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
-.stage{position:relative;overflow:hidden;padding:1.4rem 0;background:var(--sky);border:1px solid var(--line)}
-.track{position:relative;display:flex;gap:1rem;transition:transform .35s ease}
-.it{flex:none;width:clamp(7.5rem,26vw,9.5rem);padding:0;border:0;background:none;cursor:pointer;transform:scale(.78);opacity:.45;transition:transform .35s ease,opacity .35s ease}
-.it.on{transform:scale(1);opacity:1;cursor:default}
+.stage{--w:clamp(7.5rem,26vw,9.5rem);position:relative;overflow:hidden;padding:1.4rem 0;background:var(--sky);border:1px solid var(--line)}
+.track{position:relative;height:calc(var(--w)*1.5)}
+.it{position:absolute;top:0;left:50%;margin-left:calc(var(--w)/-2);width:var(--w);padding:0;border:0;background:none;cursor:pointer;opacity:.45;transition:transform .35s ease,opacity .35s ease}
+.it.on{opacity:1;cursor:default}
+.it.far{opacity:0;pointer-events:none}
 .it img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px}
 .it.on img{box-shadow:0 0 0 3px var(--sun),0 10px 24px rgba(20,33,61,.28)}
 .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
@@ -97,7 +98,7 @@ ol.gs .mean{margin-top:.35rem}
 .detail .au{color:var(--soft);font-size:.9rem;margin:.2rem 0 .8rem}
 .detail p{margin-bottom:.5rem}
 .detail .say{margin-top:.9rem;padding-left:.8rem;border-left:2px solid var(--sun);font-weight:500}
-@media (prefers-reduced-motion:reduce){.track,.it{transition:none}}
+@media (prefers-reduced-motion:reduce){.it{transition:none!important}}
 .bar a.on{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
 .part[hidden]{display:none}
 </style>
@@ -383,7 +384,8 @@ var B=[
 ["Re:제로부터 시작하는 도태남 생활","원작: Re:제로부터 시작하는 이세계 생활","covers/10.jpg","스바루는 이세계에 소환되어 죽으면 되돌아가는 능력을 얻었다. 그는 되돌아올 때마다 에밀리아에게 고백하지만 매번 정중하게 거절당한다. 시간은 되돌릴 수 있어도 마음은 되돌릴 수 없다는 사실만 확인한다.","도태남에게 제로는 끝이 아니라 일상이다. 교단은 회귀 능력을 부러워한다."],
 ["도태의 아이","원작: 최애의 아이","covers/11.jpg","산부인과 의사가 응원하던 아이돌의 아이로 환생했다. 그러나 최애는 연애 금지였고, 아이로 다시 태어난 그조차 곁에 다가가지 못했다. 환생해도 도태는 이어진다.","최애는 있어도 연인은 없다. 교단이 인정하는 덕질의 길이다."],
 ["도태도라","원작: 토라도라!","covers/12.jpg","류지는 눈매가 사나워 불량으로 오해받는 고등학생이다. 같은 반 타이가와 서로의 짝사랑을 이어 주기로 손을 잡았지만, 이어진 것은 사랑이 아니라 타이가의 목도였다. 그는 아침에도 맞고 점심에도 맞고 저녁에도 맞는다. 짝사랑 상대에게는 말도 못 걸었는데, 맞는 일만큼은 하루도 거르지 않는다.","신참이라 아직 맞는 일에 익숙하지 않다. 교단이 그를 위해 기도한다."],
-["도태노트","원작: 데스노트","covers/13.jpg","어느 날 라이토는 길에서 검은 노트 한 권을 줍는다. 표지 안쪽에는 이 노트에 이름이 적힌 사람은 어떤 방식으로든 도태된다고 적혀 있었다. 장난삼아 같은 반 커플의 이름을 적었더니 이튿날 두 사람은 헤어졌다. 노트의 힘을 확신한 그는 세상의 모든 커플을 하나씩 도태시키는 새로운 세계의 신이 되기로 한다. 곁에서는 사신 류크가 사과를 먹으며 구경한다. 그러나 이름도 얼굴도 드러내지 않는 천재 탐정 L이 도태 사건의 배후를 쫓기 시작하고, 이름 한 줄과 추리 한 수가 오가는 숨 막히는 두뇌전이 펼쳐진다.","교단이 가장 두려워하는 물건. 교주께서 쓰시면 곤란하므로 신도는 노트에 손대지 않는다."]
+["도태노트","원작: 데스노트","covers/13.jpg","어느 날 라이토는 길에서 검은 노트 한 권을 줍는다. 표지 안쪽에는 이 노트에 이름이 적힌 사람은 어떤 방식으로든 도태된다고 적혀 있었다. 장난삼아 같은 반 커플의 이름을 적었더니 이튿날 두 사람은 헤어졌다. 노트의 힘을 확신한 그는 세상의 모든 커플을 하나씩 도태시키는 새로운 세계의 신이 되기로 한다. 곁에서는 사신 류크가 사과를 먹으며 구경한다. 그러나 이름도 얼굴도 드러내지 않는 천재 탐정 L이 도태 사건의 배후를 쫓기 시작하고, 이름 한 줄과 추리 한 수가 오가는 숨 막히는 두뇌전이 펼쳐진다.","교단이 가장 두려워하는 물건. 교주께서 쓰시면 곤란하므로 신도는 노트에 손대지 않는다."],
+["도태회전","원작: 주술회전","covers/14.jpg","유지는 저주받은 손가락을 삼킨 대가로 몸속에 양면 스쿠나를 품게 되었다. 손바닥에 입이 생겼으니 이제 외롭지 않겠다 싶었지만, 그 입이 처음 꺼낸 말은 네 녀석 연애 한 번 못 해봤구나였다. 큰맘 먹고 같은 반 친구에게 고백하러 간 날, 상대는 손바닥의 입을 보고 비명을 질렀고 소문은 하루 만에 학교 전체로 퍼졌다. 그는 죽을 위기를 수없이 넘겼지만 연애할 기회는 단 한 번도 넘겨 보지 못했다. 오늘도 손바닥의 입과 단둘이 저녁을 먹는다.","손바닥에 말동무가 있으니 신도들보다 형편이 낫다. 다만 그 말동무가 저주의 왕이라는 점은 위로가 되지 않는다."]
 ];
 var track=document.getElementById('track'),stage=document.getElementById('stage'),det=document.getElementById('detail'),pv=document.getElementById('prev'),nx=document.getElementById('next'),cur=0,items=[];
 B.forEach(function(b,i){
@@ -394,15 +396,22 @@ B.forEach(function(b,i){
   track.appendChild(it);items.push(it);
 });
 function place(){
-  var it=items[cur];
-  track.style.transform='translateX('+(stage.clientWidth/2-(it.offsetLeft+it.offsetWidth/2))+'px)';
+  var N=B.length,h=Math.floor(N/2);
+  if(!items[0].offsetWidth)return;
+  var step=items[0].offsetWidth+parseFloat(getComputedStyle(document.documentElement).fontSize);
+  items.forEach(function(it,i){
+    var off=((i-cur+h)%N+N)%N-h;
+    it.style.transition=(it._o===undefined||Math.abs(off-it._o)>1)?'none':'';
+    it.style.transform='translateX('+off*step+'px) scale('+(off===0?1:.78)+')';
+    it.classList.toggle('far',Math.abs(off)>2);
+    it._o=off;
+  });
 }
 function go(n){
-  cur=Math.max(0,Math.min(B.length-1,n));
+  cur=((n%B.length)+B.length)%B.length;
   items.forEach(function(it,i){it.classList.toggle('on',i===cur);});
   var b=B[cur];
   det.innerHTML='<p class="cn">'+(cur+1)+' / '+B.length+'</p><h4>'+b[0]+'</h4><p class="au">'+b[1]+'</p><p>'+b[3]+'</p><p class="say">교단의 한마디. '+b[4]+'</p>';
-  pv.disabled=cur===0;nx.disabled=cur===B.length-1;
   place();
 }
 pv.addEventListener('click',function(){go(cur-1);});
