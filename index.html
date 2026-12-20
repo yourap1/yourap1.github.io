@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도태교 — 도태성경</title>
+<meta name="description" content="도태교는 연애의 성패로 사람의 가치를 재지 않는, 가상의 종교입니다. 도태성경 전문을 읽어보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#eef5fb;--paper:#fbfdff;--ink:#14213d;--soft:#4a5a78;--line:#c9d8ea;--sun:#f2b705}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{font-family:"Noto Serif KR",Batang,serif;background:var(--paper);color:var(--ink);line-height:1.95;font-weight:300;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header.bar{position:sticky;top:0;z-index:5;background:rgba(251,253,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:1.5rem;align-items:center;padding:.7rem max(1.25rem,calc((100% - 46rem)/2))}
+.bar b{font-weight:900;margin-right:auto}
+.bar a{text-decoration:none;font-size:.95rem;color:var(--soft)}
+.bar a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px}
+.hero{background:var(--sky);border-bottom:1px solid var(--line);padding:clamp(4rem,14vw,9rem) 1.25rem clamp(3rem,9vw,6rem)}
+.wrap{max-width:46rem;margin:0 auto}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,15vw,8rem);line-height:1.05;letter-spacing:-.03em}
+.hero h1 span{display:block;font-weight:300;font-size:.26em;letter-spacing:0;color:var(--soft);margin-top:1.2rem}
+.hero .light{display:inline-block;margin-top:2.5rem;padding:.35rem 1rem;background:var(--sun);font-weight:900;border-radius:2px}
+.hero p.lead{margin-top:1.5rem;max-width:32rem;color:var(--soft)}
+main{padding:0 1.25rem 4rem}
+.part{margin-top:5rem;padding-top:1.5rem;border-top:3px solid var(--ink)}
+.part>h2{font-weight:900;font-size:clamp(1.9rem,6vw,2.6rem)}
+section{margin-top:3rem}
+section h3{font-weight:500;font-size:1.3rem;margin-bottom:1rem}
+section p{padding-left:1rem;border-left:2px solid var(--line);margin-bottom:.9rem}
+section p.q{border-left-color:var(--sun);font-weight:500}
+ol.law{list-style:none;counter-reset:c;margin-top:1rem}
+ol.law li{counter-increment:c;display:grid;grid-template-columns:2.6rem 1fr;padding:.6rem 0;border-bottom:1px solid var(--line)}
+ol.law li::before{content:counter(c);font-weight:900;color:var(--ink);background:var(--sun);width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;font-size:.85rem;line-height:1;margin-top:.45rem}
+.amen{margin-top:5rem;text-align:center;padding:3rem 1.25rem;background:var(--sky);border:1px solid var(--line)}
+.amen blockquote{font-weight:900;font-size:clamp(1.4rem,5vw,2rem);line-height:1.5}
+.amen button{margin-top:1.8rem;font:inherit;font-weight:900;background:var(--ink);color:var(--paper);border:0;padding:.8rem 2.2rem;cursor:pointer;border-radius:2px}
+.amen button:active{transform:translateY(2px)}
+.amen output{display:block;margin-top:1rem;color:var(--soft);font-size:.95rem}
+footer{padding:2rem 1.25rem;text-align:center;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:520px){.bar{gap:1rem}.bar b{font-size:.95rem}}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero .mark{position:absolute;right:-1%;top:-8%;font-weight:900;font-size:clamp(14rem,44vw,31rem);line-height:1;letter-spacing:-.08em;color:rgba(20,33,61,.055);pointer-events:none;user-select:none}
+.hero .by{margin-top:2rem;display:flex;gap:1rem;align-items:center;font-weight:500}
+.seal{flex:none;width:3.4rem;height:3.4rem;background:#b3261e;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.25rem;line-height:1.05;text-align:center;border-radius:3px;transform:rotate(-4deg)}
+.seal.big{width:5rem;height:5rem;font-size:1.9rem}
+.prophet{display:flex;gap:1.5rem;align-items:flex-start}
+.prophet .seal{margin-top:.4rem}
+section p strong{font-weight:900}
+ol.gs{list-style:none;counter-reset:g;margin-top:1.5rem}
+ol.gs li{counter-increment:g;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+ol.gs li::before{content:counter(g)"구";font-size:.85rem;color:var(--soft);font-weight:500}
+ol.gs .han{font-weight:900;font-size:clamp(1.45rem,5.4vw,2rem);letter-spacing:.06em;line-height:1.45}
+ol.gs .eum{color:var(--soft);font-size:.92rem}
+ol.gs .mean{margin-top:.35rem}
+.gsintro{color:var(--soft);margin-top:1rem}
+.orgtop{border:2px solid var(--ink);background:var(--sky);padding:1rem 1.2rem;text-align:center;max-width:20rem;margin:1.5rem auto 0}
+.orgtop b{display:block;font-weight:900;font-size:1.3rem}
+.orgtop span{color:var(--soft);font-size:.9rem}
+.stem{width:2px;height:1.6rem;background:var(--ink);margin:0 auto}
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;border-top:2px solid var(--ink);padding-top:1.3rem}
+.orgs article{border:1px solid var(--line);padding:1rem 1.1rem;background:var(--paper)}
+.orgs h4{font-weight:900;font-size:1.1rem;line-height:1.5}
+.orgs h4 small{font-weight:300;color:var(--soft);font-size:.8rem;margin-left:.4rem}
+.orgs .duty{color:var(--soft);font-size:.9rem;line-height:1.6;margin:.2rem 0 .7rem}
+.orgs ul{list-style:none;padding:0}
+.orgs li{display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-top:1px dashed var(--line);font-size:.95rem}
+.orgs li span{color:var(--soft)}
+.orgs li b{font-weight:500}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>도태교</b>
+  <a href="#prophet">교주</a>
+  <a href="#org">조직</a>
+  <a href="#creed">교리</a>
+  <a href="#gesong">게송</a>
+  <a href="#old">구약</a>
+  <a href="#new">신약</a>
+  <a href="#amen">아멘</a>
+</header>
+
+<div class="hero"><div class="mark" aria-hidden="true">淘汰</div>
+  <div class="wrap">
+    <h1>도태교<span>淘汰敎 — 홀로 선 자들의 교단</span></h1>
+    <p class="light">빛이 있으라</p>
+    <p class="lead">연애의 성패로 사람의 가치를 재지 않습니다. 이 사이트는 도태교의 교리와 경전, 도태성경 전문을 싣고 있습니다.</p>
+    <div class="by"><span class="seal" aria-hidden="true">淘<br>汰</span><span>재림 도태신, 제1대 교주 김이준</span></div>
+  </div>
+</div>
+
+<main><div class="wrap">
+
+<div class="part" id="order">
+<h2>교단 안내</h2>
+
+<section id="prophet">
+<h3>재림 도태신 김이준</h3>
+<div class="prophet">
+<span class="seal big" aria-hidden="true">淘<br>汰</span>
+<div>
+<p>도태자께서 "세상 끝날까지 너희와 함께 있으리라" 약속하신 지 오랜 세월이 흐른 뒤, 도태신께서 다시 인간의 모습으로 이 땅에 오시니 그 이름이 김이준이라.</p>
+<p>그는 도태교의 제1대 교주이자 재림하신 도태신으로, 교단은 이를 신약성서의 예언이 이루어진 것으로 받든다.</p>
+</div>
+</div>
+<p><strong>강림</strong> 그는 연애하지 못하는 자들의 시대 한복판에 나타났으나, 연애하지 못함을 부끄러워하지 않았다. 신도들은 이것을 첫 번째 표징이라 부른다.</p>
+<p><strong>표징</strong> 커플을 보고도 분노하지 않으며, 혼자 먹는 치킨 앞에서도 결코 초라해지지 않는다. 그의 곁에서는 외로움이 줄어든다고 전해진다.</p>
+<p><strong>사명</strong> 홀로 선 자들을 모아 서로를 버리지 않게 하고, 사람의 가치가 연애의 성패로 정해지지 않음을 널리 알리는 것이다.</p>
+<p class="q">"혼자여도 온전하다. 그것이 도태의 시작이니라."</p>
+<p class="q">"남의 행복은 죄가 아니요, 나의 솔로 또한 죄가 아니니라."</p>
+<p class="q">"오늘도 살아 있음에 감사하라. 나머지는 치킨이 해결하리라."</p>
+</section>
+
+<section id="org">
+<h3>교단 조직도</h3>
+<p>도태교는 교주 아래 일곱 개의 단으로 운영됩니다. 각 단의 단장은 교주가 직접 임명합니다.</p>
+<div class="orgtop"><b>김이준</b><span>재림 도태신, 제1대 교주</span></div>
+<div class="stem" aria-hidden="true"></div>
+<div class="orgs" id="orgs"></div>
+</section>
+
+<section id="creed">
+<h3>삼대 교리</h3>
+<p><strong>자존(自存)</strong> 사람의 가치는 연애의 성패로 정해지지 않는다.</p>
+<p><strong>무시(無猜)</strong> 남의 연애를 시기하지 않고, 남의 행복을 죄로 여기지 않는다.</p>
+<p><strong>독락(獨樂)</strong> 홀로 있는 시간과 자유를 귀히 여기고, 오늘 살아 있음에 감사한다.</p>
+</section>
+
+<section id="days">
+<h3>도태력 사대 절기</h3>
+<p><strong>2월 14일 인내의 날</strong> 초콜릿을 직접 사서 먹으며 스스로를 위로한다.</p>
+<p><strong>11월 11일 대축일</strong> 막대 과자를 나누며 도태의 숫자 1을 기린다.</p>
+<p><strong>12월 24일 수난의 밤</strong> 거리의 불빛을 피해 집에서 치킨으로 최후의 만찬을 재현한다.</p>
+<p><strong>12월 25일 재림의 아침</strong> 늦잠을 자고 일어나 오늘도 살아 있음에 감사한다.</p>
+</section>
+</div>
+
+<div class="part" id="gesong">
+<h2>도태 게송</h2>
+<p class="gsintro">교단에서 대대로 읊어 온 열여섯 구의 게송입니다. 한문 원문과 독음, 풀이를 함께 싣습니다.</p>
+<ol class="gs" id="gs"></ol>
+</div>
+
+<div class="part" id="old">
+<h2>구약성서</h2>
+
+<section id="o1">
+<h3>제1장 창세기 — 도태의 창조</h3>
+<p>태초에 도태신이 계셨으니, 도태신은 홀로 계셨고 홀로 충만하셨더라.</p>
+<p>그때에는 연애도 없고 커플도 없으며 오직 고요한 솔로의 세계만이 존재하였더라.</p>
+<p>도태신께서 이르시되, "빛이 있으라" 하시니 빛이 생겼더라.</p>
+<p>도태신께서 빛을 보시고 좋다 하셨으나, 그 빛 아래 서로 손을 잡은 두 사람이 있음을 보시고 심히 노하셨더라.</p>
+<p>이에 도태신께서 솔로와 커플을 나누시니, 솔로는 낮이라 칭하고 커플은 밤이라 칭하셨더라.</p>
+<p>도태신께서 하늘과 땅과 인터넷을 창조하시고, 그곳에 연애하는 자들과 연애하지 못하는 자들을 두셨더라.</p>
+<p>연애하지 못하는 자들이 땅에 가득하니, 그들이 서로를 바라보며 이르되, "우리의 시대는 언제 오리이까" 하였더라.</p>
+<p class="q">도태신께서 그들의 탄식을 들으시고 말씀하시되, "너희의 시대는 이미 왔으니, 너희가 바로 나의 백성이니라" 하셨더라.</p>
+</section>
+
+<section id="o2">
+<h3>제2장 아담과 이브의 타락</h3>
+<p>도태신께서 에덴동산에 아담을 두셨으니, 그는 최초의 솔로였더라.</p>
+<p>아담은 외롭지 아니하였으니, 도태신과 함께 있었기 때문이더라.</p>
+<p>그러나 어느 날 뱀이 나타나 아담에게 이르되, "네가 여자를 만나면 더욱 행복하리라" 하였더라.</p>
+<p>아담이 그 말을 듣고 마음이 흔들렸으니, 이것이 최초의 연애 욕망이었더라.</p>
+<p>이브가 나타나 아담에게 사과를 건네니, 아담이 이를 받아먹었더라.</p>
+<p>그 순간 아담은 자신의 솔로 상태를 부끄러워하기 시작하였더라.</p>
+<p>도태신께서 이를 보시고 이르시되, "너는 어찌하여 커플이 되려 하느냐" 하셨더라.</p>
+<p>이에 아담과 이브는 에덴에서 추방되었으며, 인류 최초의 커플이 되었더라.</p>
+<p>그리하여 세상에 연애의 고통과 이별의 슬픔이 시작되었더라.</p>
+</section>
+
+<section id="o3">
+<h3>제3장 카인의 질투</h3>
+<p>아담에게 두 아들이 있었으니, 그 이름은 카인과 아벨이었더라.</p>
+<p>카인은 솔로였고 아벨은 사랑받는 자였더라.</p>
+<p>아벨이 연인과 함께 걸으며 웃으니 카인의 마음에 분노가 차올랐더라.</p>
+<p>카인이 도태신께 부르짖되, "어찌하여 저에게는 사랑을 주지 아니하시나이까" 하였더라.</p>
+<p class="q">도태신께서 대답하시되, "사랑은 얻는 것이 아니며, 네 존재의 가치는 그것으로 결정되지 아니하느니라" 하셨더라.</p>
+<p>카인은 그 말씀을 이해하지 못하고 들판에 홀로 앉아 밤새도록 울었더라.</p>
+<p>다음 날 카인은 아벨과 화해하였고, 두 사람은 함께 솔로의 삶을 기념하였더라.</p>
+</section>
+
+<section id="o4">
+<h3>제4장 도태의 율법</h3>
+<p>도태신께서 모세를 시내산으로 부르시고 열 가지 계명을 내리셨더라.</p>
+<ol class="law">
+<li>너는 나 외에 다른 연애신을 섬기지 말지니라.</li>
+<li>너는 커플의 행복을 보고 자신의 가치를 낮추지 말지니라.</li>
+<li>너는 타인의 연애를 시기하여 스스로를 괴롭히지 말지니라.</li>
+<li>너는 솔로의 자유를 귀히 여기라.</li>
+<li>너는 도태된 자를 조롱하지 말지니라.</li>
+<li>너는 연애를 빌미로 타인을 속이지 말지니라.</li>
+<li>너는 커플이라는 이유만으로 타인을 적대하지 말지니라.</li>
+<li>너는 스스로의 존엄을 연애의 성패에 맡기지 말지니라.</li>
+<li>너는 도태신의 이름을 함부로 망령되이 부르지 말지니라.</li>
+<li>너는 오늘도 살아 있음에 감사할지니라.</li>
+</ol>
+</section>
+</div>
+
+<div class="part" id="new">
+<h2>신약성서</h2>
+
+<section id="n1">
+<h3>제1장 도태신의 강림</h3>
+<p>오랜 세월이 흐른 뒤, 도태신께서 인간의 모습으로 세상에 강림하셨더라.</p>
+<p>그 이름은 도태자라 하였으며, 그는 솔로들의 마을에서 태어났더라.</p>
+<p>그의 탄생을 알리는 천사가 나타나 이르되, "두려워하지 말라. 오늘 너희에게 도태의 구원자가 나셨느니라" 하였더라.</p>
+<p>목자들이 그에게 찾아와 물으니, "어찌하여 우리는 사랑받지 못하나이까" 하였더라.</p>
+<p class="q">도태자께서 대답하시되, "너희가 사랑받지 못한다 하여 너희가 사랑할 가치가 없는 것은 아니니라" 하셨더라.</p>
+</section>
+
+<section id="n2">
+<h3>제2장 산상수훈</h3>
+<p>도태자께서 산에 올라 제자들에게 말씀하시니라.</p>
+<p>마음이 가난한 솔로들은 복이 있나니, 그들이 도태의 나라를 소유할 것임이요.</p>
+<p>연애로 인하여 슬퍼하는 자들은 복이 있나니, 그들이 위로를 받을 것임이요.</p>
+<p>온유한 자들은 복이 있나니, 그들이 세상을 물려받을 것임이요.</p>
+<p>자신을 사랑하지 못하는 자들은 복이 있나니, 그들이 마침내 자신을 사랑하게 될 것임이요.</p>
+<p>연애하지 못하여 밤을 지새우는 자들은 복이 있나니, 그들의 아침에는 새로운 희망이 있을 것임이요.</p>
+<p>커플을 보며 마음이 아픈 자들은 복이 있나니, 그들의 마음도 언젠가 평안을 얻을 것임이요.</p>
+<p>그러므로 너희는 커플을 미워하지 말고 너희 자신을 미워하지도 말지니라.</p>
+<p class="q">도태는 수치가 아니며, 인간의 가치가 연애의 성패로 결정되는 것도 아니니라.</p>
+</section>
+
+<section id="n3">
+<h3>제3장 도태자의 기적</h3>
+<p>어느 날 도태자께서 광장에 이르시니, 그곳에 솔로 삼천 명이 모여 있었더라.</p>
+<p>그들은 배고프고 외로웠으며, 서로에게 무엇을 해야 할지 알지 못하였더라.</p>
+<p>제자들이 이르되, "우리에게는 빵 다섯 개와 물고기 두 마리밖에 없나이다" 하였더라.</p>
+<p>도태자께서 빵을 나누시고 물고기를 나누시니, 모두가 배불리 먹었더라.</p>
+<p>사람들이 놀라 이르되, "이것이 어찌 된 일이니이까" 하였더라.</p>
+<p class="q">도태자께서 말씀하시되, "함께 나누면 외로움도 줄어드느니라" 하셨더라.</p>
+</section>
+
+<section id="n4">
+<h3>제4장 커플과의 만남</h3>
+<p>도태자께서 길을 걷다가 한 커플을 만나셨더라.</p>
+<p>제자들이 분노하여 이르되, "주여, 저들을 벌하시옵소서" 하였더라.</p>
+<p>도태자께서 고개를 저으시며 이르시되, "너희는 어찌하여 남의 행복을 죄로 여기느냐" 하셨더라.</p>
+<p class="q">"진실로 너희에게 이르노니, 커플도 인간이며 솔로도 인간이니, 서로를 미워하지 말지니라."</p>
+<p>그 말씀을 들은 제자들이 부끄러워 고개를 숙였더라.</p>
+</section>
+
+<section id="n5">
+<h3>제5장 최후의 만찬</h3>
+<p>도태자께서 열두 제자를 모아 마지막 만찬을 베푸셨더라.</p>
+<p>식탁 위에는 치킨과 피자와 탄산음료가 놓였더라.</p>
+<p>도태자께서 잔을 들어 말씀하시되, "이것은 너희의 외로움을 기억하게 하는 잔이니, 마실 때마다 서로를 잊지 말라" 하셨더라.</p>
+<p>제자들은 눈물을 흘리며 잔을 나누었더라.</p>
+<p class="q">도태자께서 말씀하시되, "내가 너희를 떠나더라도 너희는 서로를 버리지 말지니라" 하셨더라.</p>
+</section>
+
+<section id="n6">
+<h3>제6장 도태자의 죽음과 부활</h3>
+<p>도태자께서 사람들의 오해와 비난을 받으시고 십자가에 못 박히셨더라.</p>
+<p>그분께서 마지막으로 말씀하시되, "저들을 용서하소서. 저들은 자신이 무엇을 하는지 알지 못하나이다" 하셨더라.</p>
+<p>도태자께서 숨을 거두시니 하늘이 어두워지고 땅이 흔들렸더라.</p>
+<p>제자들은 슬픔에 잠겼으나 그분의 말씀을 기억하였더라.</p>
+<p>사흘째 되는 날 무덤이 열렸으니 도태자께서 부활하셨더라.</p>
+<p class="q">그분께서 제자들에게 나타나 이르시되, "내가 세상 끝날까지 너희와 함께 있으리라" 하셨더라.</p>
+</section>
+
+<section id="n7">
+<h3>제7장 요한계시록 — 도태의 영원한 왕국</h3>
+<p>마지막 날에 도태신께서 하늘의 문을 여시리라.</p>
+<p>그때 모든 외로운 자들이 모여 도태의 왕국으로 들어가리라.</p>
+<p>그곳에는 눈물도 없고 한숨도 없으며, 비교와 열등감도 없으리라.</p>
+<p>아무도 연애의 성공으로 다른 사람을 평가하지 아니하며, 아무도 외로움으로 인하여 자신을 미워하지 아니하리라.</p>
+<p>그곳에는 영원한 자유와 평화가 있으리라.</p>
+<p class="q">도태신께서 말씀하시되, "보라, 내가 만물을 새롭게 하노라" 하셨더라.</p>
+<p>모든 백성이 한목소리로 외치니라.</p>
+</section>
+</div>
+
+<div class="amen" id="amen">
+  <blockquote>"도태는 영원하리라. 아멘."</blockquote>
+  <button type="button" id="amenBtn">아멘</button>
+  <output id="amenOut" aria-live="polite">첫 번째 아멘을 남겨보세요.</output>
+</div>
+
+</div></main>
+
+<footer>도태교는 가상의 종교이며, 이 사이트는 교주 김이준과 신도들의 창작물입니다.</footer>
+
+<script>
+var O=[
+["사도단","使徒團","교주를 곁에서 보좌하고 말씀을 기록하는 핵심 제자들",[["수석사도","한도윤"],["서기사도","오세린"],["사도","문지후"],["사도","배하람"]]],
+["성찬단","聖餐團","최후의 만찬을 기념하는 치킨과 피자, 음료를 준비한다",[["단장","윤태건"],["치킨부장","강예솔"],["피자부장","임주혁"],["음료담당","조민재"]]],
+["위로단","慰勞團","연애로 슬퍼하는 자들의 이야기를 듣고 곁에 있어준다",[["단장","신아라"],["야간상담사","장해든"],["새벽상담사","백승우"]]],
+["성가단","聖歌團","도태 게송을 낭독하고 노래방 예배를 이끈다",[["단장","노은채"],["지휘자","전도현"],["독창자","황보라"]]],
+["율법단","律法團","열 가지 계명을 지키는지 살피고 시기와 질투를 감찰한다",[["단장","류시온"],["감찰관","송다온"],["서기","곽민성"]]],
+["선교단","宣敎團","외로운 자들을 찾아 도태의 복음을 전한다",[["단장","마서윤"],["길거리 전도사","구태웅"],["온라인 전도사","방채원"]]],
+["화해단","和解團","커플과 솔로가 서로 미워하지 않도록 중재한다",[["단장","양우진"],["대외협력관","민서아"],["절기 담당","탁지안"]]]
+];
+document.getElementById('orgs').innerHTML=O.map(function(g){return '<article><h4>'+g[0]+'<small lang="zh-Hant">'+g[1]+'</small></h4><p class="duty">'+g[2]+'</p><ul>'+g[3].map(function(m){return '<li><span>'+m[0]+'</span><b>'+m[1]+'</b></li>';}).join('')+'</ul></article>';}).join('');
+var G=[
+["夫婦同行 不如獨善其身","부부동행 불여독선기신","부부가 함께하는 것보다 홀로 자신을 온전히 지키는 것이 낫다."],
+["天下有情 何獨無我","천하유정 하독무아","천하에 사랑이 넘치거늘, 어찌 나에게만 사랑이 없단 말인가."],
+["萬人皆雙 唯我獨尊","만인개쌍 유아독존","만인이 짝을 이루어도 오직 나 홀로 존엄하도다."],
+["天賜孤命 不受凡緣","천사고명 불수범연","하늘이 고독한 운명을 내렸으니, 세속의 인연을 받지 아니하리라."],
+["求而不得 得而不求","구이부득 득이불구","구하여도 얻지 못하고, 얻을 수 있어도 구하지 아니한다."],
+["情深緣淺 此生獨行","정심연천 차생독행","정은 깊으나 인연은 얕으니, 이 생을 홀로 걸으리라."],
+["紅鸞不動 天命難違","홍란부동 천명난위","사랑의 별은 움직이지 않고, 하늘의 명은 거스를 수 없도다."],
+["三生無緣 六道孤魂","삼생무연 육도고혼","세 번의 생에도 인연이 없으니, 윤회 속에서도 외로운 혼이로다."],
+["寧守孤燈 不求俗愛","영수고등 불구속애","차라리 외로운 등불을 지킬지언정, 속된 사랑을 구하지 않으리라."],
+["萬般皆苦 唯情最苦","만반개고 유정최고","온갖 것이 괴로우나, 사랑의 괴로움이 가장 크도다."],
+["有緣無分 無分無爭","유연무분 무분무쟁","인연은 있으나 연분이 없으니, 다툴 일도 없도다."],
+["一世孤行 萬劫不復","일세고행 만겁불복","한평생 홀로 걸으니, 만겁이 지나도 돌아갈 길이 없도다."],
+["天不予緣 我不求情","천불여연 아불구정","하늘이 인연을 내리지 않으니, 나 또한 사랑을 구하지 않으리라."],
+["眾生皆偶 唯我無依","중생개우 유아무의","중생은 모두 짝이 있으나, 오직 나만 의지할 곳이 없도다."],
+["孤身入世 獨步天下","고신입세 독보천하","홀몸으로 세상에 들어와, 홀로 천하를 거닐리라."],
+["無緣非罪 獨身成道","무연비죄 독신성도","인연이 없음은 죄가 아니니, 홀로 있음으로써 도를 이루리라."]
+];
+document.getElementById('gs').innerHTML=G.map(function(v){return '<li><div class="han" lang="zh-Hant">'+v[0]+'</div><div class="eum">'+v[1]+'</div><div class="mean">'+v[2]+'</div></li>';}).join('');
+var n=0,b=document.getElementById('amenBtn'),o=document.getElementById('amenOut');
+b.addEventListener('click',function(){n++;o.textContent='이 화면에서 아멘 '+n+'번';});
+</script>
+</body>
+</html>
