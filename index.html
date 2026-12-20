@@ -71,9 +71,27 @@ ol.gs .mean{margin-top:.35rem}
 .orgs li{display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-top:1px dashed var(--line);font-size:.95rem}
 .orgs li span{color:var(--soft)}
 .orgs li b{font-weight:500}
+.gate{position:fixed;inset:0;z-index:20;background:var(--sky);display:grid;place-items:center;text-align:center;padding:1.5rem}
+.gate.off{display:none}
+.gate .seal{margin:0 auto 1.2rem}
+.gate h2{font-weight:900;font-size:clamp(2.4rem,10vw,4rem);letter-spacing:-.02em}
+.gate p{color:var(--soft);margin:.4rem 0 1.8rem}
+.gate button,#mute{font:inherit;cursor:pointer}
+.gate button{font-weight:900;background:var(--ink);color:var(--paper);border:0;padding:.9rem 2.6rem;border-radius:2px}
+#mute{position:fixed;right:1rem;bottom:1rem;z-index:6;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:.45rem .9rem;border-radius:2px;font-size:.9rem}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-label="입교">
+  <div>
+    <span class="seal big" aria-hidden="true">淘<br>汰</span>
+    <h2>도태교</h2>
+    <p>소리와 함께 입장합니다.</p>
+    <button type="button" id="enter">입교하기</button>
+  </div>
+</div>
+<audio id="bgm" src="Dote%20Dote%20Dote.mp3" loop preload="auto"></audio>
+<button type="button" id="mute" hidden>음악 끄기</button>
 <header class="bar">
   <b>도태교</b>
   <a href="#prophet">교주</a>
@@ -321,6 +339,14 @@ var G=[
 document.getElementById('gs').innerHTML=G.map(function(v){return '<li><div class="han" lang="zh-Hant">'+v[0]+'</div><div class="eum">'+v[1]+'</div><div class="mean">'+v[2]+'</div></li>';}).join('');
 var n=0,b=document.getElementById('amenBtn'),o=document.getElementById('amenOut');
 b.addEventListener('click',function(){n++;o.textContent='이 화면에서 아멘 '+n+'번';});
+var bgm=document.getElementById('bgm'),mu=document.getElementById('mute');
+document.getElementById('enter').addEventListener('click',function(){
+  document.getElementById('gate').classList.add('off');
+  bgm.volume=.5;bgm.play().then(function(){mu.hidden=false;}).catch(function(){});
+});
+mu.addEventListener('click',function(){
+  if(bgm.paused){bgm.play();mu.textContent='음악 끄기';}else{bgm.pause();mu.textContent='음악 켜기';}
+});
 </script>
 </body>
 </html>
