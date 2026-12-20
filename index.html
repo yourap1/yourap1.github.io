@@ -98,6 +98,8 @@ ol.gs .mean{margin-top:.35rem}
 .detail p{margin-bottom:.5rem}
 .detail .say{margin-top:.9rem;padding-left:.8rem;border-left:2px solid var(--sun);font-weight:500}
 @media (prefers-reduced-motion:reduce){.track,.it{transition:none}}
+.bar a.on{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
+.part[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -113,14 +115,10 @@ ol.gs .mean{margin-top:.35rem}
 <button type="button" id="mute" hidden>음악 끄기</button>
 <header class="bar">
   <b>도태교</b>
-  <a href="#prophet">교주</a>
-  <a href="#org">조직</a>
-  <a href="#creed">교리</a>
+  <a href="#order">교단</a>
   <a href="#gesong">게송</a>
+  <a href="#old">경전</a>
   <a href="#books">작품</a>
-  <a href="#old">구약</a>
-  <a href="#new">신약</a>
-  <a href="#amen">아멘</a>
 </header>
 
 <div class="hero"><div class="mark" aria-hidden="true">淘汰</div>
@@ -134,7 +132,7 @@ ol.gs .mean{margin-top:.35rem}
 
 <main><div class="wrap">
 
-<div class="part" id="order">
+<div class="part" id="order" data-tab="order">
 <h2>교단 안내</h2>
 
 <section id="prophet">
@@ -179,13 +177,13 @@ ol.gs .mean{margin-top:.35rem}
 </section>
 </div>
 
-<div class="part" id="gesong">
+<div class="part" id="gesong" data-tab="gesong">
 <h2>도태 게송</h2>
 <p class="gsintro">교단에서 대대로 읊어 온 열여섯 구의 게송입니다. 한문 원문과 독음, 풀이를 함께 싣습니다.</p>
 <ol class="gs" id="gs"></ol>
 </div>
 
-<div class="part" id="books">
+<div class="part" id="books" data-tab="books">
 <h2>추천 작품</h2>
 <p class="gsintro">좌우로 넘기며 마음에 드는 작품을 고르세요. 가운데 놓인 작품의 제목과 줄거리가 옆에 나타납니다.</p>
 <div class="pick">
@@ -198,7 +196,7 @@ ol.gs .mean{margin-top:.35rem}
 </div>
 </div>
 
-<div class="part" id="old">
+<div class="part" id="old" data-tab="scripture">
 <h2>구약성서</h2>
 
 <section id="o1">
@@ -255,7 +253,7 @@ ol.gs .mean{margin-top:.35rem}
 </section>
 </div>
 
-<div class="part" id="new">
+<div class="part" id="new" data-tab="scripture">
 <h2>신약성서</h2>
 
 <section id="n1">
@@ -429,6 +427,16 @@ document.getElementById('enter').addEventListener('click',function(){
 mu.addEventListener('click',function(){
   if(bgm.paused){bgm.play();mu.textContent='음악 끄기';}else{bgm.pause();mu.textContent='음악 켜기';}
 });
+var parts=document.querySelectorAll('.part'),navs=document.querySelectorAll('.bar a');
+function tabFor(h){var el=h&&h.length>1&&document.getElementById(h.slice(1)),pt=el&&el.closest('.part');return pt?pt.dataset.tab:'order';}
+function showTab(h){
+  var t=tabFor(h);
+  parts.forEach(function(x){x.hidden=x.dataset.tab!==t;});
+  navs.forEach(function(a){a.classList.toggle('on',tabFor(a.hash)===t);});
+  if(t==='books')place();
+}
+window.addEventListener('hashchange',function(){showTab(location.hash);document.querySelector('main').scrollIntoView();});
+showTab(location.hash);
 </script>
 </body>
 </html>
