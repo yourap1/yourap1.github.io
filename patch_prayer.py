@@ -5,7 +5,14 @@ import sys, shutil
 P = 'index.html'
 s = open(P, encoding='utf-8').read()
 if '/* ====== 기도 ====== */' in s:
-    print('이미 적용되어 있습니다.'); sys.exit(0)
+    if 'function doy(d){' in s:
+        s = s.replace('function doy(d){', 'function doyOf(d){').replace("올해 '+doy(d)+'번째", "올해 '+doyOf(d)+'번째")
+        shutil.copyfile(P, P + '.bak2')
+        open(P, 'w', encoding='utf-8').write(s)
+        print('이전에 적용된 패치의 오류를 고쳤습니다.')
+    else:
+        print('이미 적용되어 있습니다.')
+    sys.exit(0)
 
 def rep(old, new, label):
     global s
@@ -192,7 +199,7 @@ function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function mon(d){var x=day0(d);return addD(x,-((x.getDay()+6)%7));}
 function ds(d){return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+WK[d.getDay()]+"요일";}
 function md(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일";}
-function doy(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);}
+function doyOf(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);}
 function tf(d){
   var w=d.getDay(),u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),k=Math.floor((u-Date.UTC(2023,0,2))/6048e5)%4;
   if(k<0)k+=4;
@@ -230,7 +237,7 @@ function renderToday(){
   var d=day0(new Date()),up="",i,e,u;
   for(i=1;i<=3;i++){e=addD(d,i);u=tf(e);up+='<li><span><b>'+md(e)+" "+WK[e.getDay()]+'요일</b></span><span><small>'+u.th+'</small>'+u.title+'</span></li>';}
   $("#prToday").innerHTML=
-    '<div class="pr-date"><b>'+ds(d)+'</b><span>올해 '+doy(d)+'번째 기도일</span></div>'+cardH(d)+
+    '<div class="pr-date"><b>'+ds(d)+'</b><span>올해 '+doyOf(d)+'번째 기도일</span></div>'+cardH(d)+
     '<div class="pr-act"><button type="button" class="pr-btn" id="prBtn">오늘의 기도 드리기</button><span class="pr-stat" id="prStat">'+statTxt()+'</span></div>'+
     '<h3 class="h-sub">기도 순서</h3><ol class="steps">'+
     '<li><div><b>시작 선언</b><span>도태신이시여, 오늘도 홀로 서 있습니다.</span></div></li>'+
