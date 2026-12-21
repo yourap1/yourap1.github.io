@@ -4,8 +4,8 @@ import sys, shutil
 
 P = 'index.html'
 s = open(P, encoding='utf-8').read()
-if 'id="bn"' in s:
-    print('이미 적용되어 있습니다.'); sys.exit(0)
+FRESH = 'id="bn"' not in s
+CHANGED = False
 
 def rep(old, new, label):
     global s
@@ -79,7 +79,7 @@ CSS = r'''
 @media (max-width:520px){.bn{aspect-ratio:4/5}.nw-btns{grid-template-columns:1fr}}
 '''
 REDUCE = '@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}'
-rep(REDUCE, CSS + '@media (prefers-reduced-motion:reduce){.bn-s>img{transform:none!important}.bn-wrap{animation:none!important}}\n' + REDUCE, 'CSS')
+if FRESH: rep(REDUCE, CSS + '@media (prefers-reduced-motion:reduce){.bn-s>img{transform:none!important}.bn-wrap{animation:none!important}}\n' + REDUCE, 'CSS')
 
 HTML = r'''<section class="bn-wrap" aria-label="주요 소식">
     <div class="bn-grid">
@@ -132,9 +132,9 @@ HTML = r'''<section class="bn-wrap" aria-label="주요 소식">
   </section>
 
   '''
-rep('<section class="hero sky">', HTML + '<section class="hero sky">', 'HTML')
+if FRESH: rep('<section class="hero sky">', HTML + '<section class="hero sky">', 'HTML')
 
-rep("hdr.classList.toggle('solid',curId!=='home'||window.scrollY>24);", "hdr.classList.toggle('solid',true);", '헤더')
+if FRESH: rep("hdr.classList.toggle('solid',curId!=='home'||window.scrollY>24);", "hdr.classList.toggle('solid',true);", '헤더')
 
 JS = r'''/* ====== 홈 배너 ====== */
 (function(){
@@ -196,8 +196,31 @@ JS = r'''/* ====== 홈 배너 ====== */
 })();
 '''
 assert "'''" not in JS
-rep('\nroute();\n})();', '\n' + JS + '\nroute();\n})();', 'JS')
+if FRESH: rep('\nroute();\n})();', '\n' + JS + '\nroute();\n})();', 'JS')
 
+if FRESH:
+    CHANGED = True
+
+# ===== 사진 슬라이드: 2번(홀로 갑니다)과 4번(기도합시다)에 사진 넣기 =====
+if 'covers/road.jpg' not in s:
+    IMG_CSS = r"""
+/* ===== 배너 사진 슬라이드 ===== */
+.bn-s.s2,.bn-s.s4{background:#0f1a33}
+.bn-s.s2>img{object-position:50% 32%}
+.bn-s.s4>img{object-position:60% 40%}
+.bn-s.s4 .hd{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.bn-s.s4 .sb{color:#eef3fb}
+.bn-s.s4 .brush{background:var(--sun);color:var(--ink)}
+"""
+    rep(REDUCE, IMG_CSS + REDUCE, 'CSS2')
+    rep('<span class="big" aria-hidden="true">淘汰</span>',
+        '<img src="covers/road.jpg" alt="갈림길에서 홀로 다른 길을 걷는 사람"><span class="bn-sh"></span>', '슬라이드2')
+    rep('<span class="big" aria-hidden="true">祈禱</span>',
+        '<img src="covers/pray.jpg" alt="성경 위에서 두 손을 모으고 기도하는 모습"><span class="bn-sh"></span>', '슬라이드4')
+    CHANGED = True
+
+if not CHANGED:
+    print('이미 모두 적용되어 있습니다.'); sys.exit(0)
 shutil.copyfile(P, P + '.bak4')
 open(P, 'w', encoding='utf-8').write(s)
 print('적용 완료! (원본은 index.html.bak4 로 저장됨)')

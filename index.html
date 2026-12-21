@@ -419,6 +419,14 @@ details[open]>.bd{animation:fadeUp .4s backwards}
 }
 @media (max-width:520px){.bn{aspect-ratio:4/5}.nw-btns{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.bn-s>img{transform:none!important}.bn-wrap{animation:none!important}}
+
+/* ===== 배너 사진 슬라이드 ===== */
+.bn-s.s2,.bn-s.s4{background:#0f1a33}
+.bn-s.s2>img{object-position:50% 32%}
+.bn-s.s4>img{object-position:60% 40%}
+.bn-s.s4 .hd{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.bn-s.s4 .sb{color:#eef3fb}
+.bn-s.s4 .brush{background:var(--sun);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -451,7 +459,7 @@ details[open]>.bd{animation:fadeUp .4s backwards}
           <span class="bn-t"><b class="kk">속보</b><strong class="hd">저주단 강예솔,<br><span class="brush">노벨문학상</span> 수상!</strong><span class="sb">54만 줄짜리 저주문이 세계 문단을 뒤흔들었다</span><em class="cap">※ 사진은 시상식 현장 자료 사진입니다.</em></span>
         </a>
         <a class="bn-s s2" href="#prophet" tabindex="-1">
-          <span class="big" aria-hidden="true">淘汰</span>
+          <img src="covers/road.jpg" alt="갈림길에서 홀로 다른 길을 걷는 사람"><span class="bn-sh"></span>
           <span class="bn-t"><strong class="hd">2027년에도<br><span class="brush">홀로 갑니다!!!!</span></strong><span class="sb">2027 도태 순례를 함께할 신도들의 신청을 받습니다.</span><span class="pill">이미지를 누르시면 교단 소개로 이동됩니다</span></span>
         </a>
         <a class="bn-s s3" href="#days" tabindex="-1">
@@ -459,7 +467,7 @@ details[open]>.bd{animation:fadeUp .4s backwards}
           <span class="bn-t"><b class="kk">다음 절기</b><strong class="hd"><span id="bnDn">심판의 밤</span>까지<br><span class="brush" id="bnDd">D-0</span></strong><span class="sb">불 켜진 거리의 연인들이 모두 헤어지기를 기도합니다.</span></span>
         </a>
         <a class="bn-s s4" id="bnPray" href="#pray" tabindex="-1">
-          <span class="big" aria-hidden="true">祈禱</span>
+          <img src="covers/pray.jpg" alt="성경 위에서 두 손을 모으고 기도하는 모습"><span class="bn-sh"></span>
           <span class="bn-t"><strong class="hd">오늘도<br><span class="brush">기도합시다</span></strong><span class="sb">오늘의 기도 제목과 기도회 시간을 확인하세요.</span></span>
         </a>
         <div class="bn-ctl">
